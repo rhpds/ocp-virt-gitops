@@ -23,7 +23,7 @@ spec:
             kind: Route
             name: {{ .routeName }}
           patch: |
-            - op: replace
+            - op: add
               path: /spec/host
               value: {{ .routePrefix }}.{{ $.Values.deployer.domain }}
   destination:
