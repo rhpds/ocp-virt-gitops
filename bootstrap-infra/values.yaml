@@ -1,0 +1,26 @@
+deployer:
+  domain: apps.cluster-guid.sandbox.opentlc.com
+
+gitea:
+  org: admin
+  appsRepo: ocp-virt-gitops-apps
+
+environments:
+  - name: dev
+    branch: vms-dev
+    overlayPath: overlays/dev
+    namespace: workshop-gitops-vms-dev
+    routePrefix: dev-vms
+    routeName: dev-vm-web-route
+  - name: hml
+    branch: vms-hml
+    overlayPath: overlays/hml
+    namespace: workshop-gitops-vms-hml
+    routePrefix: hml-vms
+    routeName: hml-vm-web-route
+  - name: prd
+    branch: vms-prd
+    overlayPath: overlays/prd
+    namespace: workshop-gitops-vms-prd
+    routePrefix: prd-vms
+    routeName: prd-vm-web-route

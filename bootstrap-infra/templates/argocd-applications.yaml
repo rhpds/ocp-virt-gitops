@@ -1,0 +1,32 @@
+{{- range .Values.environments }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: workshop-gitops-vms-{{ .name }}
+  namespace: openshift-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    app.kubernetes.io/instance: bootstrap-infra
+    workshop: gitops-ocpvirt
+    environment: {{ .name }}
+spec:
+  project: default
+  source:
+    repoURL: https://gitea-gitea.{{ $.Values.deployer.domain }}/{{ $.Values.gitea.org }}/{{ $.Values.gitea.appsRepo }}
+    targetRevision: {{ .branch }}
+    path: {{ .overlayPath }}
+    kustomize:
+      patches:
+        - target:
+            kind: Route
+            name: {{ .routeName }}
+          patch: |
+            - op: replace
+              path: /spec/host
+              value: {{ .routePrefix }}.{{ $.Values.deployer.domain }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ .namespace }}
+{{- end }}

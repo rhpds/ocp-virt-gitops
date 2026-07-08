@@ -1,0 +1,13 @@
+{{- range .Values.environments }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    name: {{ .namespace }}
+    workshop: gitops-ocpvirt
+    environment: {{ .name }}
+{{- end }}
