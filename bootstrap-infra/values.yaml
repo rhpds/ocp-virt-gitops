@@ -2,6 +2,7 @@ deployer:
   domain: apps.cluster-guid.sandbox.opentlc.com
 
 gitea:
+  hostname: gitea
   org: admin
   appsRepo: ocp-virt-gitops-apps
 

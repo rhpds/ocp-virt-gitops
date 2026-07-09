@@ -14,7 +14,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitea-gitea.{{ $.Values.deployer.domain }}/{{ $.Values.gitea.org }}/{{ $.Values.gitea.appsRepo }}
+    repoURL: https://{{ $.Values.gitea.hostname }}.{{ $.Values.deployer.domain }}/{{ $.Values.gitea.org }}/{{ $.Values.gitea.appsRepo }}
     targetRevision: {{ .branch }}
     path: {{ .overlayPath }}
     kustomize:
